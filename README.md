@@ -12,7 +12,7 @@ A **microservices reference implementation** for monitoring and reasoning about 
 
 ## Project overview
 
-**Home Energy Tracker** models how a real product might collect **power (watts)** and **timestamps** from smart plugs or meters, aggregate that data for dashboards and billing-style views, and notify residents when consumption crosses thresholds.
+**Energy Tracker** models how a real product might collect **power (watts)** and **timestamps** from smart plugs or meters, aggregate that data for dashboards and billing-style views, and notify residents when consumption crosses thresholds.
 
 **Problem it solves:** Raw device events are high-volume and need reliable ingestion, decoupled processing, and specialized storage (relational metadata vs. time-series measurements). This project demonstrates that split: HTTP APIs for users and devices, Kafka for event streaming, InfluxDB for usage series, and MySQL for durable domain data.
 
@@ -67,7 +67,7 @@ The system is a **microservices architecture** built primarily with **Spring Boo
 *Electricity basics, assumptions, and what the system must support (sources, units, constraints).*
 
 ![Background and system requirements](diagrams/background-and-requirements.png)  
-*Figure: Background and requirements for the Home Energy Tracker domain.*
+*Figure: Background and requirements for the  Energy Tracker domain.*
 
 ---
 
@@ -136,8 +136,8 @@ Kubernetes is **not** part of this repo; deploying to K8s would be a natural ext
 ### Clone the repository
 
 ```bash
-git clone git@github.com:leetjourney/home-energy-tracker.git
-cd home-energy-tracker
+git clone git@github.com:leetjourney/-energy-tracker.git
+cd -energy-tracker
 ```
 
 ### Start infrastructure
@@ -251,4 +251,4 @@ Step-by-step build and concepts for this style of system:
 
 ---
 
-*Home Energy Tracker — a portfolio-grade Spring microservices example for learning production-style patterns without oversimplifying the moving parts.*
+* Energy Tracker — a portfolio-grade Spring microservices example for learning production-style patterns without oversimplifying the moving parts.*
