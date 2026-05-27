@@ -1,7 +1,7 @@
 package com.richard.devices.application.exceptions;
 
-public class UserAlreadyExistsException extends RuntimeException {
-    public UserAlreadyExistsException(String message) {
+public class DeviceAlreadyExistsException extends RuntimeException {
+    public DeviceAlreadyExistsException(String message) {
         super(message);
     }
 }

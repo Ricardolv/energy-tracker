@@ -1,7 +1,7 @@
 package com.richard.devices.application.exceptions;
 
-public class DeviceNotFoundException extends RuntimeException {
-    public DeviceNotFoundException(String message) {
+public class DeviceTypeNotFoundException extends RuntimeException {
+    public DeviceTypeNotFoundException(String message) {
         super(message);
     }
 }
