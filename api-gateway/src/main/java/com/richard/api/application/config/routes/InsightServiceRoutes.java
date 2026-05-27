@@ -1,4 +1,4 @@
-package com.richard.api.application.routes;
+package com.richard.api.application.config.routes;
 
 import org.springframework.cloud.gateway.server.mvc.filter.CircuitBreakerFilterFunctions;
 import org.springframework.context.annotation.Bean;

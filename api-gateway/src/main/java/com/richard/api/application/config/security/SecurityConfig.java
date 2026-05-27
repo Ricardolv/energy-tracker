@@ -1,4 +1,4 @@
-package com.richard.api.application.config;
+package com.richard.api.application.config.security;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
