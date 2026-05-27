@@ -3,7 +3,7 @@ package com.richard.devices.domain;
 import com.richard.devices.application.exceptions.DeviceNotFoundException;
 import com.richard.devices.infrastructure.persistence.entities.Device;
 import com.richard.devices.infrastructure.persistence.enums.DeviceType;
-import com.richard.devices.infrastructure.persistence.repositories.DeviceRespository;
+import com.richard.devices.infrastructure.persistence.repositories.DeviceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +16,7 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 @Service
 public class DeviceService {
 
-    private final DeviceRespository repository;
+    private final DeviceRepository repository;
 
     public Device create(final Device device) {
         return repository.save(device);
