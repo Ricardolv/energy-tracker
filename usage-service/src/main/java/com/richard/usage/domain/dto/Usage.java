@@ -1,4 +1,11 @@
 package com.richard.usage.domain.dto;
 
-public record Usage() {
+import lombok.Builder;
+
+import java.util.List;
+
+@Builder
+public record Usage(
+        Long userId,
+        List<Device> devices) {
 }

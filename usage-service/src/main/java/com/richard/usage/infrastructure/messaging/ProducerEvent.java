@@ -1,6 +1,7 @@
-package com.richard.ingestions.infrastructure.messaging;
+package com.richard.usage.infrastructure.messaging;
 
-import com.richard.ingestions.infrastructure.messaging.event.EnergyUsageEvent;
+
+import com.richard.usage.infrastructure.messaging.event.AlertingEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -11,10 +12,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProducerEvent {
 
-    private final KafkaTemplate<String, EnergyUsageEvent> kafkaTemplate;
+    private final KafkaTemplate<String, AlertingEvent> kafkaTemplate;
 
-    public void sendEvent(EnergyUsageEvent event) {
-        kafkaTemplate.send("energy-usage", event);
+    public void sendEvent(AlertingEvent event) {
+        kafkaTemplate.send("energy-alerts", event);
         log.info("Ingested Energy Usage Event: {}", event);
     }
 

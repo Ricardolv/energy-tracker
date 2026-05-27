@@ -1,14 +1,14 @@
 package com.richard.usage.infrastructure.messaging.event;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 
+import java.time.Instant;
+
 @Builder
-public record AlertingEvent (
-        Long userId,
-        String message,
-        double threshold,
-        double energyConsumed,
-        String email
-) {
+public record EnergyUsageEvent (Long deviceId,
+                                double energyConsumed,
+                                @JsonFormat(shape = JsonFormat.Shape.STRING)
+                                Instant timestamp) {
 }
 
