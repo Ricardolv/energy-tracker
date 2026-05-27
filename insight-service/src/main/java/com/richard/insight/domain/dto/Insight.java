@@ -1,4 +1,11 @@
 package com.richard.insight.domain.dto;
 
-public record Insight() {
+import lombok.Builder;
+
+@Builder
+public record Insight(
+        Long userId,
+        String tips,
+        double energyUsage
+) {
 }
