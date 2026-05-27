@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Slf4j
 @Component
-public class Producer {
+public class ProducerEvent {
 
     private final KafkaTemplate<String, EnergyUsageEvent> kafkaTemplate;
 
