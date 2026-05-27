@@ -1,9 +1,5 @@
 package com.richard.devices.infrastructure.resource.request;
 
-import com.richard.devices.infrastructure.persistence.enums.DeviceType;
-
-import com.richard.devices.infrastructure.resource.validation.EnumNamePattern;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,12 +9,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Data
-public class CreateDeviceRequest {
+public class UpdateDeviceRequest {
     private String name;
-
-    @EnumNamePattern(regexp = "SPEAKER|CAMERA|THERMOSTAT|LIGHT|LOCK|DOORBELL")
-    @NotNull
-    private DeviceType type;
+    private String type;
     private String location;
     private Long userId;
 }
