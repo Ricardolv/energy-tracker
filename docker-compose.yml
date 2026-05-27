@@ -83,7 +83,7 @@ services:
       KAFKA_NUM_PARTITIONS: 1
 
     volumes:
-      - ./docker/kafka_data:/var/lib/kafka/data
+      - ./docker/volume-kafka_data:/var/lib/kafka/data
 
   kafka-ui:
     container_name: kafka-ui
@@ -112,7 +112,7 @@ services:
       - DOCKER_INFLUXDB_INIT_RETENTION=1w
       - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=my-token
     volumes:
-      - ./influxdb_data:/var/lib/influxdb2
+      - ./docker/volume-influxdb-data:/var/lib/influxdb2
 
   mailpit:
     image: axllent/mailpit:latest
@@ -125,7 +125,7 @@ services:
     container_name: keycloak-mysql
     image: mysql:8.3.0
     volumes:
-      - ./volume-data/mysql_keycloak_data:/var/lib/mysql
+      - ./docker/volume-keycloak-data/mysql_keycloak_data:/var/lib/mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: keycloak

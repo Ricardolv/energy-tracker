@@ -20,5 +20,6 @@ logs/
 .DS_Store
 __MACOSX/
 
-influxdb_data/
-volume-data/
+**/volume-influxdb-data/
+**/volume-keycloak-data/
+**/volume-kafka_data/
