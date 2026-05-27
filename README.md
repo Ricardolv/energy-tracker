@@ -1,6 +1,6 @@
 # Energy Tracker
 
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.org/)
+[![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-green.svg)](https://spring.io/projects/spring-boot)
 [![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.0-blue.svg)](https://spring.io/projects/spring-cloud)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
@@ -129,15 +129,15 @@ Kubernetes is **not** part of this repo; deploying to K8s would be a natural ext
 
 ### Prerequisites
 
-- **JDK 21**
+- **JDK 25**
 - **Docker** and **Docker Compose**
 - **Maven** (optional if you use `./mvnw` in each service)
 
 ### Clone the repository
 
 ```bash
-git clone git@github.com:leetjourney/-energy-tracker.git
-cd -energy-tracker
+git clone git@github.com:Ricardolv/energy-tracker.git
+cd energy-tracker
 ```
 
 ### Start infrastructure
@@ -228,19 +228,6 @@ Use Grafana for dashboards and Prometheus for ad-hoc queries and alerting rules 
 - **AuthZ hardening** — Fine-grained scopes, service-to-service tokens, policy engine
 - **Kubernetes** — Helm charts, external secrets, HPA, and Kafka/Influx operators
 - **Centralized config** — Spring Cloud Config or external secret stores for non-dev environments
-
----
-
-## Learning resources
-
-### YouTube playlist
-
-Step-by-step build and concepts for this style of system:  
-[https://www.youtube.com/playlist?list=PLJce2FcDFtxL94MVNXRzIM0WR2qNyz5i_](https://www.youtube.com/playlist?list=PLJce2FcDFtxL94MVNXRzIM0WR2qNyz5i_)
-
-### Support the project
-
-[https://buymeacoffee.com/leetjourney](https://buymeacoffee.com/leetjourney)
 
 ---
 
