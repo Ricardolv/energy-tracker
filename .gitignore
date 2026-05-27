@@ -19,3 +19,6 @@ logs/
 
 .DS_Store
 __MACOSX/
+
+influxdb_data/
+volume-data/
