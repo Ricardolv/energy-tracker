@@ -7,8 +7,6 @@ import com.richard.users.infrastructure.persistence.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 
@@ -18,24 +16,20 @@ public class UserService {
 
     private final UserRepository repository;
 
-    public User createUser(User user) {
+    public User create(User user) {
 
         if (repository.existsByEmail(user.getEmail())) {
-            throw new UserAlreadyExistsException("E-mail já cadastrado: " + user.getEmail());
+            throw new UserAlreadyExistsException("E-mail exists: " + user.getEmail());
         }
-
         return repository.save(user);
     }
 
-    public Optional<User> getUserById(Long id) {
-        return repository.findById(id);
+    public User getById(final Long id) {
+        return findById(id);
     }
 
-    public void updateUser(Long id, User user) {
-
-        User userBase = repository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException("User nao encontrado"));
-
+    public void update(final Long id, final User user) {
+        User userBase = findById(id);
 
         if (isNotBlank(user.getName())) {
             userBase.setName(user.getName());
@@ -59,11 +53,13 @@ public class UserService {
         repository.save(userBase);
     }
 
-    public void deleteUser(Long id) {
-
-        User userBase = repository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException("User nao encontrado"));
-
+    public void delete(final Long id) {
+        User userBase = findById(id);
         repository.delete(userBase);
+    }
+
+    private User findById(final Long id) throws UserNotFoundException {
+        return repository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found with id {}" + id));
     }
 }

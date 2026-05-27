@@ -17,8 +17,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Optional;
-
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/user")
@@ -29,34 +27,26 @@ public class UserResource {
 
     @PostMapping
     public ResponseEntity<Object> createUser(@RequestBody UserRequest request) {
-        User created = service.createUser(mapper.requestToUser(request));
+        User created = service.create(mapper.requestToUser(request));
         return new ResponseEntity<>(mapper.userToUserResponse(created), HttpStatus.CREATED);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUserById(@PathVariable Long id) {
-
-        Optional<User> userOptional = service.getUserById(id);
-
-        return userOptional.map(user -> ResponseEntity.ok(mapper.userToUserResponse(user)))
-                .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok(mapper.userToUserResponse(service.getById(id)));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<String> updateUser(@PathVariable Long id,
                                              @RequestBody UserRequest request) {
-        service.updateUser(id, mapper.requestToUser(request));
+        service.update(id, mapper.requestToUser(request));
         return ResponseEntity.ok("User updated successfully");
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        try {
-            service.deleteUser(id);
-            return ResponseEntity.noContent().build();
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
