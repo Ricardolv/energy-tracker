@@ -3,8 +3,10 @@ package com.richard.users.infrastructure.resource;
 import com.richard.users.domain.UserService;
 import com.richard.users.infrastructure.persistence.entities.User;
 import com.richard.users.infrastructure.resource.mapper.UserMapper;
-import com.richard.users.infrastructure.resource.request.UserRequest;
+import com.richard.users.infrastructure.resource.request.CreateUserRequest;
+import com.richard.users.infrastructure.resource.request.UpdateUserRequest;
 import com.richard.users.infrastructure.resource.response.UserResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,8 +28,8 @@ public class UserResource {
     private final UserMapper mapper;
 
     @PostMapping
-    public ResponseEntity<Object> createUser(@RequestBody UserRequest request) {
-        User created = service.create(mapper.requestToUser(request));
+    public ResponseEntity<Object> createUser(@Valid @RequestBody CreateUserRequest request) {
+        User created = service.create(mapper.createRequestToUser(request));
         return new ResponseEntity<>(mapper.userToUserResponse(created), HttpStatus.CREATED);
     }
 
@@ -38,8 +40,8 @@ public class UserResource {
 
     @PutMapping("/{id}")
     public ResponseEntity<String> updateUser(@PathVariable Long id,
-                                             @RequestBody UserRequest request) {
-        service.update(id, mapper.requestToUser(request));
+                                             @RequestBody UpdateUserRequest request) {
+        service.update(id, mapper.updateRequestToUser(request));
         return ResponseEntity.ok("User updated successfully");
     }
 

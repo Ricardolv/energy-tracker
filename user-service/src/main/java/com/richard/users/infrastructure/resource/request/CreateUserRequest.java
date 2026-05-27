@@ -1,6 +1,7 @@
 package com.richard.users.infrastructure.resource.request;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,12 +11,13 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserRequest {
+public class CreateUserRequest {
 
     private String name;
     private String surname;
 
     @Email
+    @NotBlank
     private String email;
     private String address;
     private boolean alerting;
